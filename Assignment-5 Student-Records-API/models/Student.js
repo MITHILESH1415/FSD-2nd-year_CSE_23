@@ -1,0 +1,36 @@
+const mongoose = require("mongoose");
+
+const studentSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, "Name is required"],
+      trim: true
+    },
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email"]
+    },
+    age: {
+      type: Number,
+      required: [true, "Age is required"],
+      min: [18, "Age must be at least 18"]
+    },
+    course: {
+      type: String,
+      required: [true, "Course is required"],
+      trim: true
+    },
+    enrollmentDate: {
+      type: Date,
+      default: Date.now
+    }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Student", studentSchema);

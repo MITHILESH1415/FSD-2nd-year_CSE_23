@@ -14,6 +14,16 @@
   "dependencies": {
     "express": "^5.2.1",
     "express-graphql": "^0.12.0",
-    "graphql": "^17.0.2"
-  }
+    "graphql": "^17.0.2",
+    "mongodb": "^7.10.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MITHILESH1415/FSD-2nd-year_CSE_23.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MITHILESH1415/FSD-2nd-year_CSE_23/issues"
+  },
+  "homepage": "https://github.com/MITHILESH1415/FSD-2nd-year_CSE_23#readme"
 }
