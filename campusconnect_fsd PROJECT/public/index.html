@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Organize your college assignments and study tasks." />
+  <title>CampusConnect | Student Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">C</span> CampusConnect</a>
+    <span class="tagline">Your study space, organized.</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">STUDENT DASHBOARD</p>
+        <h1>Make room for <span>great work.</span></h1>
+        <p class="subheading">Keep track of assignments, deadlines, and daily progress.</p>
+      </div>
+      <div class="date-chip" id="todayLabel"></div>
+    </section>
+
+    <section class="stats" aria-label="Task statistics">
+      <article class="stat-card"><span class="stat-label">Total tasks</span><strong id="totalCount">0</strong><span class="stat-note">In your planner</span></article>
+      <article class="stat-card"><span class="stat-label">Completed</span><strong id="doneCount">0</strong><span class="stat-note">Nice progress!</span></article>
+      <article class="stat-card"><span class="stat-label">Pending</span><strong id="pendingCount">0</strong><span class="stat-note">One step at a time</span></article>
+    </section>
+
+    <section class="workspace">
+      <div class="panel form-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Add a task</h2></div><span class="heading-mark">＋</span></div>
+        <form id="taskForm">
+          <label for="taskTitle">Task name</label>
+          <input id="taskTitle" name="title" placeholder="e.g. Prepare DBMS assignment" maxlength="100" required />
+          <label for="subject">Subject / Category</label>
+          <input id="subject" name="subject" placeholder="e.g. Database Management" maxlength="50" />
+          <label for="dueDate">Due date</label>
+          <input id="dueDate" name="dueDate" type="date" />
+          <button class="primary-btn" type="submit">Add to planner <span>→</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+
+      <div class="panel tasks-panel">
+        <div class="panel-heading task-heading">
+          <div><p class="eyebrow">YOUR WORKLOAD</p><h2>My tasks</h2></div>
+          <select id="filterSelect" aria-label="Filter tasks">
+            <option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option>
+          </select>
+        </div>
+        <div id="taskList" class="task-list">
+          <div class="empty-state"><span>✦</span><h3>Nothing on your list yet</h3><p>Add your first task to get started.</p></div>
+        </div>
+      </div>
+    </section>
+    <footer>Built for students · Stay consistent, keep growing.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

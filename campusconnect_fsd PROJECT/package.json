@@ -1,0 +1,8 @@
+{
+  "name": "campusconnect-fsd",
+  "version": "1.0.0",
+  "description": "A beginner-friendly full-stack student task and notes manager",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "engines": { "node": ">=18" }
+}
